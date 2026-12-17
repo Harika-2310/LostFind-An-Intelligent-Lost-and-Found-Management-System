@@ -23,5 +23,7 @@ No installation or build step is required. Reports are saved in browser `localSt
 - Optional private ownership-proof uploads (photos, receipts/bills, and PDFs)
 - Persistent demo/local data
 - Privacy and safe-handover guidance
+## URL
+- http://127.0.0.1:5500/index.html
 
 This prototype stores verification answers in the browser. A production release must move private details, answer checking, authentication, images, and claims to a secure backend so searchers cannot inspect them in page data.
