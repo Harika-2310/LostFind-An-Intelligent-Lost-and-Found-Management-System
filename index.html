@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="LostFind helps communities report found items and reunite them with their owners." />
+  <title>LostFind — Find what matters</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <header class="nav-wrap">
+    <nav class="nav container" aria-label="Main navigation">
+      <a class="brand" href="#top" aria-label="LostFind home"><span class="brand-mark">L</span>Lost<span>Find</span></a>
+      <div class="nav-links">
+        <a href="#browse">Browse items</a><a href="#how">How it works</a>
+      </div>
+      <button class="btn btn-dark" data-open-report>+ Report found item</button>
+    </nav>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow"><span></span> Community-powered lost &amp; found</div>
+          <h1>Some things are<br><em>worth finding.</em></h1>
+          <p>LostFind connects honest finders with people searching for their belongings—quickly, safely, and locally.</p>
+          <form class="hero-search" id="heroSearch">
+            <span aria-hidden="true">⌕</span>
+            <label class="sr-only" for="heroQuery">Search found items</label>
+            <input id="heroQuery" placeholder="What did you lose? e.g. black wallet" />
+            <button class="btn btn-coral">Search items</button>
+          </form>
+          <div class="trust-row"><span>✓ Free to use</span><span>✓ Privacy first</span><span>✓ Community verified</span></div>
+        </div>
+        <div class="hero-art" aria-hidden="true">
+          <div class="sun"></div><div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+          <div class="float-card card-wallet"><span class="item-icon">▰</span><div><b>Brown wallet</b><small>Found near City Park</small></div><span class="match">92% match</span></div>
+          <div class="float-card card-keys"><span class="item-icon">⚿</span><div><b>House keys</b><small>Found today</small></div></div>
+          <div class="pin">●<span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="categories container" aria-label="Item categories">
+      <p>Browse by category</p>
+      <div id="categoryChips" class="chips"></div>
+    </section>
+
+    <section class="browse" id="browse">
+      <div class="container">
+        <div class="section-heading">
+          <div><span class="kicker">Recently found</span><h2>Could one of these be yours?</h2></div>
+          <button class="text-button" id="viewAll">View all items →</button>
+        </div>
+        <div class="filter-bar">
+          <label class="filter-search"><span>⌕</span><input id="listSearch" placeholder="Search items or locations" /></label>
+          <select id="categoryFilter" aria-label="Filter by category"><option value="All">All categories</option></select>
+          <select id="sortFilter" aria-label="Sort items"><option value="newest">Newest first</option><option value="oldest">Oldest first</option></select>
+        </div>
+        <div class="item-grid" id="itemGrid"></div>
+        <div class="empty-state" id="emptyState" hidden><span>⌕</span><h3>No matching items yet</h3><p>Try another search or check back later.</p></div>
+      </div>
+    </section>
+
+    <section class="how container" id="how">
+      <div class="how-intro"><span class="kicker">Simple &amp; safe</span><h2>A little help goes<br>a long way.</h2><p>Our process protects both finders and owners while making reunions easy.</p></div>
+      <div class="steps">
+        <article><span>01</span><div class="step-icon">⌕</div><h3>Search</h3><p>Browse recent found items by description, location, or category.</p></article>
+        <article><span>02</span><div class="step-icon">◇</div><h3>Verify</h3><p>Describe private details that only the true owner would know.</p></article>
+        <article><span>03</span><div class="step-icon">♥</div><h3>Reunite</h3><p>Arrange a safe public handover and mark the item returned.</p></article>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container cta-inner"><div><span class="kicker light">Found something?</span><h2>Your small action could<br>make someone's day.</h2></div><button class="btn btn-cream" data-open-report>Report a found item →</button></div>
+    </section>
+  </main>
+
+  <footer><div class="container footer-inner"><a class="brand light-brand" href="#top"><span class="brand-mark">L</span>Lost<span>Find</span></a><p>Helping good things find their way home.</p><small>© 2026 P. Harika,P. Usha Sri,P. Meghana <br>Malla Reddy Engineering College for Women</small></div></footer>
+
+  <dialog id="reportDialog">
+    <form id="reportForm" class="report-form" method="dialog">
+      <div class="modal-head"><div><span class="kicker">New report</span><h2>What did you find?</h2></div><button type="button" class="close" id="closeDialog" aria-label="Close">×</button></div>
+      <p class="notice">The photo and private details stay hidden until the owner answers your verification questions correctly.</p>
+      <div class="form-grid">
+        <label class="full">Item title<input name="title" required maxlength="60" placeholder="e.g. Brown leather wallet" /></label>
+        <label>Category<select name="category" required></select></label>
+        <label>Date found<input name="date" type="date" required /></label>
+        <label class="full">Approximate location<input name="location" required placeholder="e.g. Central Park, west entrance" /></label>
+        <label>Finder email<input name="finderEmail" type="email" required placeholder="you@example.com" /></label>
+        <label>Finder contact number<input name="finderPhone" type="tel" required placeholder="e.g. +91 98765 43210" /></label>
+        <label class="full">Public description<textarea name="description" required rows="4" placeholder="General description without unique identifying details"></textarea></label>
+        <label class="full">Real item photo<input name="image" type="file" accept="image/*" required /><small class="field-help">Shown blurred until ownership is verified.</small></label>
+        <label class="full">Private identifying details<textarea name="privateDetails" required rows="3" placeholder="Marks, contents, serial digits, engraving, or another detail only the owner knows"></textarea></label>
+        <div class="verification-fields full">
+          <strong>Ownership verification</strong>
+          <p>Write questions whose answers are not visible in the public listing.</p>
+          <label>Question 1<input name="question1" required placeholder="e.g. What is written inside the wallet?" /></label>
+          <label>Correct answer 1<input name="answer1" required placeholder="Expected answer" /></label>
+          <label>Question 2<input name="question2" required placeholder="e.g. What card is in the front slot?" /></label>
+          <label>Correct answer 2<input name="answer2" required placeholder="Expected answer" /></label>
+          <label class="full">Exact loss location (private answer)<input name="locationAnswer" required placeholder="e.g. Beside the ticket counter on platform 2" /><small class="field-help">The owner will be asked: “Where exactly did you lose the item?”</small></label>
+          <label class="full">When was it likely lost? (private answer)<input name="lostTimeAnswer" required placeholder="e.g. Friday around 6 PM, 18 June, or 2 days ago" /><small class="field-help">The owner will be asked for the approximate date, time, or how many days ago.</small></label>
+        </div>
+      </div>
+      <div class="modal-actions"><button type="button" class="btn btn-ghost" id="cancelDialog">Cancel</button><button class="btn btn-coral" value="submit">Publish report</button></div>
+    </form>
+  </dialog>
+7
+  <dialog id="detailDialog"><div id="detailContent"></div></dialog>
+  <div class="toast" id="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
